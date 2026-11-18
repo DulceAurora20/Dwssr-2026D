@@ -11,7 +11,7 @@ import logger from 'morgan';
 
 // importar rutas de la aplicacion
 // eslint-disable-next-line import-x/no-rename-default
-import indexRouter from '#routes/index.js';
+import HomeRouter from '#routes/index.js';
 // eslint-disable-next-line import-x/no-rename-default
 import usersRouter from '#routes/users.js';
 
