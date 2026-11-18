@@ -1,5 +1,10 @@
+import homeRouter from '../modules/home/home.routes.js'
+
+export default homeRouter;
+
 import express from 'express';
 import logger from '../lib/winston.js';
+import router from '../modules/home/home.routes.js';
 
 const indexRouter = express.Router();
 
