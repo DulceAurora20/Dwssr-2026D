@@ -12,12 +12,13 @@ import morgan from 'morgan';
 import { fileURLToPath } from 'node:url';
 
 // Importar las rutas de la aplicacion
-//var indexRouter = require('./routes/index');
-import indexRouter from '#routes/index.js';
-//var usersRouter = require('./routes/users');
+import homeRouter from '#routes/index.js';
+import { homeRouter, diagRouter } from '#routes/index.js'
 import usersRouter from '#routes/users.js';
+
 // Importando la funcion de configuracion de Hbs
 import configureHandlebars from './lib/handlebars.js';
+
 // Importando la configuracion de winston logger
 import logger from './lib/winston.js';
 
@@ -56,7 +57,11 @@ app.use(express.static(path.join(__dirname, '..', 'public')));
 
 // Registramos las rutas de la aplicacion
 logger.info('🛣️ Registrando rutas');
-app.use('/', indexRouter);
+app.use('/', homeRouter);
+// Se enruta solo si estamos en modo dev
+if (process.env.NODE_ENV !== 'production') {
+  app.use("/", diagRouter);
+}
 app.use('/users', usersRouter);
 
 // Capturamos errores 404 y los enviamos al manejador de errores
@@ -68,7 +73,10 @@ app.use((req, res, next) => {
 app.use((err, req, res, _next) => {
   // set locals, only providing error in development
   res.locals.message = err.message;
-  res.locals.error = req.app.get('env') === 'development' ? err : {};
+  res.locals.error = req.app.get('env') === 'development' ? {
+    status: err.status || 500,
+    stack: err.stack
+  } : {};
 
   // render the error page
   res.status(err.status || 500);
