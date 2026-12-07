@@ -1,0 +1,10 @@
+@import "tailwindcss";
+/*
+  Linea que informa a tailwind donde estan
+  Las vistas de nuestra app
+*/
+@source "../../server/views/**/*.hbs";
+/* Importa el plugin de DaisyUI */
+@plugin "daisyui" {
+  themes: light --default, dark --prefersdark, cupcake;
+}
