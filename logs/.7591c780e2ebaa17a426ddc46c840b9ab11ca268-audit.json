@@ -1,0 +1,15 @@
+{
+    "keep": {
+        "days": false,
+        "amount": 2
+    },
+    "auditLog": "/workspaces/Dwssr-2026D/logs/.7591c780e2ebaa17a426ddc46c840b9ab11ca268-audit.json",
+    "files": [
+        {
+            "date": 1796854711145,
+            "name": "/workspaces/Dwssr-2026D/logs/app-2026-12-09.log",
+            "hash": "85bf63d36f0f131d3bd2d869ec8ebff91cdd54454f05656b846e0039f0703d32"
+        }
+    ],
+    "hashType": "sha256"
+}

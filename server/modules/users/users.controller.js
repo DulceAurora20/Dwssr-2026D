@@ -1,4 +1,4 @@
-import listUsers from './users.service.js';
+import { listUsers } from './users.service.js';
 
 // GET '/users/login' - Login de usuarios
 export const login = (req, res) => {

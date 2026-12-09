@@ -37,6 +37,7 @@ const app = express();
 // Configurar el motor de vistas con hbs
 app.set('views', path.join(__dirname, 'views'));
 app.set('view engine', 'hbs');
+hbs.registerPartials(path.join(__dirname, 'views', 'partials'));
 app.set('view options', { layout: 'layouts/main' });
 // Registro Helper de Vite
 registerViteHelper(hbs);
