@@ -1,8 +1,8 @@
 // Importando modulos de express
-import express from 'express'
+import express from 'express';
 
-// Importando la acción que quiero enrutar
-import renderHome from './home.controller';
+// Importando la accion que quiero enrutar
+import renderHome from './home.controller.js';
 
 // Creando un enrutador de express
 const homeRouter = express.Router();
@@ -10,6 +10,11 @@ const homeRouter = express.Router();
 // Enrutando Action Methods del controlador Home
 
 // GET "/"
-router.get('/', renderHome);
+homeRouter.get('/', renderHome);
 
-export default router;
+// GET "/about"
+homeRouter.get('/about', (req, res) => {
+  res.render('index', { title: 'Acerca de - DWSSR' });
+});
+
+export default homeRouter;
